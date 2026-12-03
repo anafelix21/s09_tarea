@@ -1,0 +1,10 @@
+# minikube: same base, nginx instead of ALB and a hostPath-backed "gp3" class
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base, storageclass.yaml]
+patches:
+  - target: { kind: Ingress, name: andes }
+    patch: |-
+      - op: replace
+        path: /spec/ingressClassName
+        value: nginx

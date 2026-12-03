@@ -1,0 +1,20 @@
+$ curl -X POST /api/products
+{"id":3,"name":"Quinua real 1kg","price":18.5,"created_at":"2026-12-03T15:44:51.992Z"}
+HTTP 201
+$ curl /api/products
+{"items":[{"id":3,"name":"Quinua real 1kg","price":18.5,"created_at":"2026-12-03T15:44:51.992Z"},{"id":2,"name":"Cafe de Chanchamayo","price":32.5,"created_at":"2026-12-03T15:39:32.353Z"},{"id":1,"name":"Chompa de alpaca","price":189.9,"created_at":"2026-12-03T15:39:32.353Z"}]}
+HTTP 200
+$ POST invalido
+{"error":"name (string) and price (number >= 0) are required"}
+HTTP 400
+$ curl / (frontend)
+<title>Andes Market</title>
+<footer>Frontend v1.0.0 · API <span id="api">-</span></footer>
+$ SELECT en PostgreSQL
+ id |        name         | price  
+----+---------------------+--------
+  1 | Chompa de alpaca    | 189.90
+  2 | Cafe de Chanchamayo |  32.50
+  3 | Quinua real 1kg     |  18.50
+(3 rows)
+

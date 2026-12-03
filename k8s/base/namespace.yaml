@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: andes-prod
+  labels:
+    # The LBC only lets a pod become Ready when its ALB target is healthy
+    elbv2.k8s.aws/pod-readiness-gate-inject: enabled
+    pod-security.kubernetes.io/enforce: restricted

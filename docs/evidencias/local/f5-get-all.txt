@@ -1,0 +1,32 @@
+$ kubectl get all,pvc,ingress -n andes-prod
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/api-5c59b6c695-6v8s9       1/1     Running   0          6m12s
+pod/api-5c59b6c695-zbbvp       1/1     Running   0          6m12s
+pod/db-0                       1/1     Running   0          6m10s
+pod/frontend-d855c98bc-29rn5   1/1     Running   0          6m11s
+pod/frontend-d855c98bc-fmfnb   1/1     Running   0          6m12s
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/api        ClusterIP   10.100.234.230   <none>        80/TCP     6m12s
+service/db         ClusterIP   None             <none>        5432/TCP   6m12s
+service/frontend   ClusterIP   10.99.149.255    <none>        80/TCP     6m12s
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        2/2     2            2           6m12s
+deployment.apps/frontend   2/2     2            2           6m12s
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-5c59b6c695       2         2         2       6m12s
+replicaset.apps/frontend-d855c98bc   2         2         2       6m12s
+
+NAME                  READY   AGE
+statefulset.apps/db   1/1     6m12s
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 2%/60%   2         6         2          6m10s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-db-0   Bound    pvc-792edd1a-3c78-410e-a53d-8579e7d60e3e   5Gi        RWO            gp3            <unset>                 6m11s
+
+NAME                              CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/andes   nginx   *                 80      7s
