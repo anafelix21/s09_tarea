@@ -6,7 +6,7 @@ OUT=${1:-docs/evidencias/aws}; mkdir -p "$OUT"
 K="kubectl -n andes-prod"
 LOG="$OUT/f8-curl-bucle.txt"
 CID=$(docker run -d ${DOCKER_ARGS:-} --entrypoint sh curlimages/curl -c \
-  "while true; do curl -s -m 5 -o /tmp/b -w '%{http_code} ' $BASE_URL/api/products; grep -o '\"version\":\"[^\"]*\"' /tmp/b || echo sin-version; sleep 0.2; done")
+  "while true; do rm -f /tmp/b; curl -s -m 5 -o /tmp/b -w '%{http_code} ' $BASE_URL/api/products; grep -o '\"version\":\"[^\"]*\"' /tmp/b 2>/dev/null || echo sin-version; sleep 0.2; done")
 trap 'docker rm -f $CID >/dev/null 2>&1 || true' EXIT
 sleep 5
 $K set image deploy/api api="$IMAGE:v1.1.0"

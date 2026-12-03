@@ -1,0 +1,16 @@
+$ kubectl get hpa api   (con requests.cpu = 100m)
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 13%/60%   2         6         2          26m
+
+$ quitar requests.cpu (y limits.cpu: si no, el request hereda el valor del limit)
+deployment.apps/api patched
+deployment "api" successfully rolled out
+
+$ kubectl get hpa api   (sin requests.cpu)
+NAME   REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: <unknown>/60%   2         6         2          29m
+
+$ kubectl describe hpa api
+  ScalingActive   False   FailedGetResourceMetric  the HPA was unable to compute the replica count: failed to get cpu utilization: missing request for cpu in container api of Pod api-65db7ffb-5gd6g
+deployment.apps/api rolled back
+deployment "api" successfully rolled out

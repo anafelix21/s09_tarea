@@ -1,0 +1,26 @@
+$ kubectl set image deploy/api api=andes-api:v1.2.0   (la etiqueta no existe)
+deployment.apps/api image updated
+
+$ kubectl rollout status deploy/api --timeout=45s
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+
+$ kubectl get pods -l app=api
+NAME                   READY   STATUS             RESTARTS   AGE
+api-5f84d5cf76-4f2w8   1/1     Running            0          89s
+api-5f84d5cf76-6fjxb   1/1     Running            0          80s
+api-67598c5445-5t8s2   0/1     ImagePullBackOff   0          46s
+
+$ kubectl describe pod api-67598c5445-5t8s2
+Events:
+  Type     Reason     Age                 From               Message
+  ----     ------     ----                ----               -------
+  Normal   Scheduled  115s                default-scheduler  Successfully assigned andes-prod/api-67598c5445-5t8s2 to minikube
+  Normal   Pulling    72s (x3 over 114s)  kubelet            Pulling image "andes-api:v1.2.0"
+  Warning  Failed     71s (x3 over 113s)  kubelet            Failed to pull image "andes-api:v1.2.0": failed to pull and unpack image "docker.io/library/andes-api:v1.2.0": failed to resolve reference "docker.io/library/andes-api:v1.2.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+  Warning  Failed     71s (x3 over 113s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    17s (x2 over 112s)  kubelet            Back-off pulling image "andes-api:v1.2.0"
+  Warning  Failed     17s (x2 over 112s)  kubelet            Error: ImagePullBackOff
+
+$ kubectl logs api-67598c5445-5t8s2
+Error from server (BadRequest): container "api" in pod "api-67598c5445-5t8s2" is waiting to start: trying and failing to pull image

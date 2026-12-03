@@ -1,0 +1,17 @@
+Resumen (codigo HTTP + version):
+    129 200 "version":"v1.1.0"
+     76 200 sin-version
+
+Primeras lineas:
+200 sin-version
+200 sin-version
+200 sin-version
+...
+Ultimas lineas:
+200 "version":"v1.1.0"
+200 "version":"v1.1.0"
+200 "version":"v1.1.0"
+
+Bucle completo, incluidos el fallo y el rollback:
+    350 200 "version":"v1.1.0"
+     76 200 sin-version

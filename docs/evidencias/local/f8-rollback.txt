@@ -1,0 +1,15 @@
+$ kubectl rollout undo deploy/api
+deployment.apps/api rolled back
+Waiting for deployment spec update to be observed...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+
+$ kubectl rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         api v1.0.0: version inicial
+3         api v1.2.0: etiqueta inexistente
+4         api v1.1.0: campo version
+
+$ imagen activa
+andes-api:v1.1.0

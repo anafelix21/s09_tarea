@@ -1,0 +1,65 @@
+name: deploy-api
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  CLUSTER: ${{ vars.EKS_CLUSTER || 'andes-eks-felix' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive infra
+      - run: |
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
+      - run: |
+          kubectl kustomize k8s/overlays/eks > /dev/null
+          kubectl kustomize k8s/overlays/local > /dev/null
+      - run: docker build apps/api && docker build apps/frontend
+
+  deploy:
+    needs: validate
+    # Set by scripts/up.sh instructions; unset it when the cluster is destroyed
+    if: vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC token for AWS
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push
+        id: build
+        run: |
+          TAG="sha-${GITHUB_SHA::7}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          IMAGE="${{ steps.ecr.outputs.registry }}/andes-api:$TAG"
+          docker build --provenance=false --build-arg APP_VERSION="$TAG" -t "$IMAGE" apps/api
+          docker push "$IMAGE"
+          echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
+      - name: Update the Deployment
+        run: |
+          aws eks update-kubeconfig --name "$CLUSTER" --region "$AWS_REGION"
+          kubectl -n andes-prod set image deploy/api api="${{ steps.build.outputs.image }}"
+          kubectl -n andes-prod annotate deploy/api kubernetes.io/change-cause="github $GITHUB_SHA" --overwrite
+          kubectl -n andes-prod rollout status deploy/api --timeout=300s
+      - name: Roll back on failure
+        if: failure() && steps.build.outcome == 'success'
+        run: kubectl -n andes-prod rollout undo deploy/api

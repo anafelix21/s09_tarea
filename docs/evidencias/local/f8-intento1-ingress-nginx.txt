@@ -1,0 +1,22 @@
+Resumen (codigo HTTP + version):
+     60 200 "version":"v1.1.0"
+    122 200 sin-version
+
+Primeras lineas:
+200 sin-version
+200 sin-version
+200 sin-version
+...
+Ultimas lineas:
+200 "version":"v1.1.0"
+200 "version":"v1.1.0"
+200 "version":"v1.1.0"
+
+Bucle completo, incluidos el fallo y el rollback:
+     10 000 "version":"v1.1.0"
+     68 200 "version":"v1.1.0"
+    122 200 sin-version
+192.168.49.3 - - [03/Dec/2026:15:55:34 +0000] "GET /api/products HTTP/1.1" 499 0 "-" "curl/8.23.0" 88 4.971 [andes-prod-api-http] [] 10.244.0.10:8080, 10.244.0.18:8080 0, 0 5.001, 0.000 504, - 143de30a3975ab95a2b2245dfda
+2026/12/03 15:55:39 [error] 604#604: *49168 upstream timed out (110: Operation timed out) while connecting to upstream, client: 192.168.49.3, server: _, request: "GET /api/products HTTP/1.1", upstream: "http://10.244.0.1
+192.168.49.3 - - [03/Dec/2026:15:55:39 +0000] "GET /api/products HTTP/1.1" 499 0 "-" "curl/8.23.0" 88 5.028 [andes-prod-api-http] [] 10.244.0.10:8080, 10.244.0.18:8080 0, 0 5.001, 0.000 504, - 90b558bbe2a96b0c0d939ca77fb
+192.168.49.3 - - [03/Dec/2026:15:55:41 +0000] "GET /api/products HTTP/1.1" 499 0 "-" "curl/8.23.0" 88 1.069 [andes-prod-api-http] [] 10.244.0.10:8080 0 1.069 - f20abf80c17691237204593b531a47c8

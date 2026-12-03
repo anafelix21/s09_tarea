@@ -1,0 +1,19 @@
+$ antes
+ productos | ultimo_id 
+-----------+-----------
+         3 |         3
+(1 row)
+
+pod uid: 0c393737-cdc4-497e-965f-b1a3801607f6  pvc: pvc-792edd1a-3c78-410e-a53d-8579e7d60e3e
+
+$ kubectl delete pod db-0
+pod "db-0" deleted
+partitioned roll out complete: 1 new pods have been updated...
+
+$ despues
+ productos | ultimo_id 
+-----------+-----------
+         3 |         3
+(1 row)
+
+pod uid: 47f97185-1984-413d-86fe-b7b377e0ea24  pvc: pvc-792edd1a-3c78-410e-a53d-8579e7d60e3e

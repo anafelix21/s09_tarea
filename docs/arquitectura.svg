@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#445"/></marker>
+<style>.b{fill:#fff;stroke:#445}.l{stroke:#445;fill:none;marker-end:url(#a)}.t{text-anchor:middle}</style></defs>
+<rect width="900" height="480" fill="#fff"/>
+<rect class="b" x="20" y="90" width="110" height="46" rx="6"/><text class="t" x="75" y="118">Usuarios</text>
+<rect x="170" y="20" width="520" height="440" rx="8" fill="#f4f8f6" stroke="#0b5d4b"/><text x="184" y="42" font-weight="600">VPC 10.0.0.0/16 · us-east-1 (2 AZ)</text>
+<rect x="190" y="55" width="480" height="100" rx="6" fill="#e3f1ec" stroke="#8ab"/><text x="200" y="73">Subredes públicas 10.0.0.0/24, 10.0.1.0/24 + Internet Gateway</text>
+<rect class="b" x="220" y="88" width="160" height="50" rx="6"/><text class="t" x="300" y="118">ALB (/ y /api)</text>
+<rect class="b" x="490" y="88" width="150" height="50" rx="6"/><text class="t" x="565" y="118">NAT Gateway (1)</text>
+<rect x="190" y="175" width="480" height="270" rx="6" fill="#eef1fa" stroke="#8ab"/><text x="200" y="193">Subredes privadas 10.0.16.0/20, 10.0.32.0/20</text>
+<rect x="205" y="203" width="450" height="232" rx="6" fill="#fff" stroke="#667" stroke-dasharray="4"/><text x="215" y="221">EKS · 2 nodos c7i-flex.large (1 a 3) · namespace andes-prod</text>
+<rect class="b" x="225" y="240" width="140" height="50" rx="6"/><text class="t" x="295" y="262">frontend ×2</text><text class="t" x="295" y="279" font-size="11">Nginx</text>
+<rect class="b" x="470" y="240" width="160" height="50" rx="6"/><text class="t" x="550" y="262">api ×2 a 6 (HPA)</text><text class="t" x="550" y="279" font-size="11">Node.js</text>
+<rect class="b" x="470" y="320" width="160" height="45" rx="6"/><text class="t" x="550" y="347">db-0 (StatefulSet)</text>
+<rect class="b" x="470" y="385" width="160" height="38" rx="6"/><text class="t" x="550" y="409">EBS gp3 5 Gi</text>
+<text x="225" y="345" font-size="12">kube-system y otros:</text><text x="225" y="364" font-size="12">LBC, metrics-server, EBS CSI,</text><text x="225" y="382" font-size="12">agente CloudWatch</text><text x="225" y="400" font-size="12">(permisos por Pod Identity)</text>
+<path class="l" d="M130 113H218"/><path class="l" d="M295 138V238"/><path class="l" d="M380 120C440 130 470 190 520 238"/><path class="l" d="M550 290V318"/><path class="l" d="M550 365V383"/><path class="l" d="M640 250C680 220 680 160 600 140"/>
+<rect class="b" x="740" y="60" width="140" height="46" rx="6"/><text class="t" x="810" y="88">GitHub Actions</text>
+<rect class="b" x="740" y="150" width="140" height="46" rx="6"/><text class="t" x="810" y="178">IAM (OIDC)</text>
+<rect class="b" x="740" y="240" width="140" height="46" rx="6"/><text class="t" x="810" y="268">ECR</text>
+<rect class="b" x="740" y="340" width="140" height="46" rx="6"/><text class="t" x="810" y="368">CloudWatch Logs</text>
+<path class="l" d="M810 106V148"/><path class="l" d="M810 196V238"/><path class="l" d="M738 263H672"/><path class="l" d="M672 363H738"/><text x="680" y="255" font-size="11">imágenes</text><text x="685" y="355" font-size="11">logs</text>
+</svg>
