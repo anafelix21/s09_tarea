@@ -14,6 +14,7 @@ const pool = new pg.Pool({
 // Without this handler a dropped idle connection (e.g. the db pod restarts) would kill the process.
 pool.on('error', (err) => console.error(JSON.stringify({ level: 'error', msg: 'idle db client', err: err.message })));
 
+const VERSION = process.env.APP_VERSION ?? 'dev';
 let migrated = false;
 
 async function migrate() {
@@ -81,7 +82,7 @@ app.get('/readyz', async (_req, res) => {
 
 app.get('/api/products', async (_req, res) => {
   const { rows } = await pool.query('SELECT id, name, price::float, created_at FROM products ORDER BY id DESC LIMIT 100');
-  res.json({ items: rows });
+  res.json({ version: VERSION, items: rows });
 });
 
 app.post('/api/products', async (req, res) => {

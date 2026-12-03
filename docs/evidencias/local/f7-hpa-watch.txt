@@ -1,0 +1,12 @@
+NAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/60%   2         6         2          6m49s
+api    Deployment/api   cpu: 60%/60%   2         6         2          8m40s
+api    Deployment/api   cpu: 234%/60%   2         6         2          8m32s
+api    Deployment/api   cpu: 234%/60%   2         6         6          8m48s
+api    Deployment/api   cpu: 215%/60%   2         6         6          9m33s
+api    Deployment/api   cpu: 154%/60%   2         6         6          10m
+api    Deployment/api   cpu: 113%/60%   2         6         6          11m
+api    Deployment/api   cpu: 7%/60%     2         6         6          12m
+api    Deployment/api   cpu: 1%/60%     2         6         6          13m
+api    Deployment/api   cpu: 1%/60%     2         6         6          14m
+api    Deployment/api   cpu: 2%/60%     2         6         2          14m
