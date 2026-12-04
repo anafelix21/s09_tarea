@@ -1,0 +1,7 @@
+$ aws ecr describe-images --region us-east-2 --repository-name andes-api --query imageDetails[].[imageTags[0],imageScanStatus.status] --output text
+v1.0.0	None
+v1.1.0	None
+
+$ aws ecr describe-images --region us-east-2 --repository-name andes-frontend --query imageDetails[].[imageTags[0],imageScanStatus.status] --output text
+v1.0.0	None
+

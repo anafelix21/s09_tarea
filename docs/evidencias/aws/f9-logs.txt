@@ -1,0 +1,1 @@
+{"time":"2026-12-04T02:24:14.864979795Z","stream":"stdout","_p":"F","log":"{\"level\":\"info\",\"method\":\"GET\",\"path\":\"/api/products\",\"status\":200,\"ms\":3.5}","log_processed":{"level":"info","method":"GET","path":"/api/products","status":200,"ms":3.5},"kubernetes":{"pod_name":"api-65bf8dd5

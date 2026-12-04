@@ -1,0 +1,24 @@
+$ kubectl -n andes-prod describe ingress andes
+Name:             andes
+Labels:           <none>
+Namespace:        andes-prod
+Address:          k8s-andespro-andes-ef5d86249b-1667558843.us-east-2.elb.amazonaws.com
+Ingress Class:    alb
+Default backend:  <default>
+Rules:
+  Host        Path  Backends
+  ----        ----  --------
+  *           
+              /api   api:http (10.0.16.221:8080,10.0.27.45:8080)
+              /      frontend:http (10.0.28.235:8080,10.0.34.132:8080)
+Annotations:  alb.ingress.kubernetes.io/healthcheck-interval-seconds: 10
+              alb.ingress.kubernetes.io/listen-ports: [{"HTTP": 80}]
+              alb.ingress.kubernetes.io/scheme: internet-facing
+              alb.ingress.kubernetes.io/tags: Proyecto=AP7,Alumno=felix-ana
+              alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=15
+              alb.ingress.kubernetes.io/target-type: ip
+Events:
+  Type    Reason                  Age   From     Message
+  ----    ------                  ----  ----     -------
+  Normal  SuccessfullyReconciled  12m   ingress  Successfully reconciled
+

@@ -1,0 +1,27 @@
+$ kubectl get pods -n kube-system
+NAME                                           READY   STATUS    RESTARTS   AGE
+aws-load-balancer-controller-d55c69959-twb66   1/1     Running   0          28m
+aws-node-246xj                                 2/2     Running   0          30m
+aws-node-lsm2j                                 2/2     Running   0          30m
+coredns-748b84dc49-l2wsq                       1/1     Running   0          29m
+coredns-748b84dc49-pv8r6                       1/1     Running   0          29m
+ebs-csi-controller-585d7c97b-7snvz             6/6     Running   0          29m
+ebs-csi-controller-585d7c97b-xj6tw             6/6     Running   0          29m
+ebs-csi-node-7ch5l                             3/3     Running   0          29m
+ebs-csi-node-x67h6                             3/3     Running   0          29m
+eks-pod-identity-agent-7jd69                   1/1     Running   0          30m
+eks-pod-identity-agent-qd225                   1/1     Running   0          30m
+kube-proxy-gwwcl                               1/1     Running   0          29m
+kube-proxy-zvk9x                               1/1     Running   0          29m
+metrics-server-7cb6645fb-5fsgm                 1/1     Running   0          28m
+
+$ kubectl top nodes
+NAME                                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ip-10-0-30-218.us-east-2.compute.internal   75m          3%       833Mi           26%         
+ip-10-0-40-187.us-east-2.compute.internal   77m          3%       1045Mi          33%         
+
+$ aws eks list-pod-identity-associations --region us-east-2 --cluster-name andes-eks-felix --query associations[].[namespace,serviceAccount] --output text
+kube-system	aws-load-balancer-controller
+amazon-cloudwatch	cloudwatch-agent
+kube-system	ebs-csi-controller-sa
+

@@ -1,0 +1,4 @@
+$ curl -s -XPOST -H content-type: application/json -d {"name":"Quinua real 1kg","price":18.5} http://k8s-andespro-andes-ef5d86249b-1667558843.us-east-2.elb.amazonaws.com/api/products
+{"id":3,"name":"Quinua real 1kg","price":18.5,"created_at":"2026-12-04T02:25:15.187Z"}
+$ curl -s http://k8s-andespro-andes-ef5d86249b-1667558843.us-east-2.elb.amazonaws.com/api/products
+{"items":[{"id":3,"name":"Quinua real 1kg","price":18.5,"created_at":"2026-12-04T02:25:15.187Z"},{"id":2,"name":"Cafe de Chanchamayo","price":32.5,"created_at":"2026-12-04T02:23:00.738Z"},{"id":1,"name":"Chompa de alpaca","price":189.9,"created_at":"2026-12-04T02:23:00.738Z"}]}

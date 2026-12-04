@@ -70,6 +70,10 @@ module "eks" {
     # Phase 9: Container Insights and container logs
     amazon-cloudwatch-observability = {
       most_recent = true
+      # No APM injection: its init containers violate the "restricted" Pod Security level
+      configuration_values = jsonencode({
+        manager = { applicationSignals = { autoMonitor = { monitorAllServices = false } } }
+      })
       pod_identity_association = [{
         role_arn        = module.cloudwatch_identity.iam_role_arn
         service_account = "cloudwatch-agent"

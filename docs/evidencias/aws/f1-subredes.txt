@@ -1,0 +1,10 @@
+$ aws ec2 describe-subnets --region us-east-2 --filters Name=vpc-id,Values=vpc-00264ab45c93565d6 --query Subnets[].[CidrBlock,AvailabilityZone,MapPublicIpOnLaunch] --output table
+-----------------------------------------
+|            DescribeSubnets            |
++---------------+--------------+--------+
+|  10.0.0.0/24  |  us-east-2a  |  False |
+|  10.0.16.0/20 |  us-east-2a  |  False |
+|  10.0.32.0/20 |  us-east-2b  |  False |
+|  10.0.1.0/24  |  us-east-2b  |  False |
++---------------+--------------+--------+
+

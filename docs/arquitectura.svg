@@ -3,7 +3,7 @@
 <style>.b{fill:#fff;stroke:#445}.l{stroke:#445;fill:none;marker-end:url(#a)}.t{text-anchor:middle}</style></defs>
 <rect width="900" height="480" fill="#fff"/>
 <rect class="b" x="20" y="90" width="110" height="46" rx="6"/><text class="t" x="75" y="118">Usuarios</text>
-<rect x="170" y="20" width="520" height="440" rx="8" fill="#f4f8f6" stroke="#0b5d4b"/><text x="184" y="42" font-weight="600">VPC 10.0.0.0/16 · us-east-1 (2 AZ)</text>
+<rect x="170" y="20" width="520" height="440" rx="8" fill="#f4f8f6" stroke="#0b5d4b"/><text x="184" y="42" font-weight="600">VPC 10.0.0.0/16 · us-east-2 (2 AZ)</text>
 <rect x="190" y="55" width="480" height="100" rx="6" fill="#e3f1ec" stroke="#8ab"/><text x="200" y="73">Subredes públicas 10.0.0.0/24, 10.0.1.0/24 + Internet Gateway</text>
 <rect class="b" x="220" y="88" width="160" height="50" rx="6"/><text class="t" x="300" y="118">ALB (/ y /api)</text>
 <rect class="b" x="490" y="88" width="150" height="50" rx="6"/><text class="t" x="565" y="118">NAT Gateway (1)</text>

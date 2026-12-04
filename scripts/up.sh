@@ -8,7 +8,12 @@ tf() { terraform -chdir=infra output -raw "$1"; }
 REGION=$(tf region); REG=$(tf ecr_registry); CLUSTER=$(tf cluster_name)
 
 aws eks update-kubeconfig --region "$REGION" --name "$CLUSTER"
-aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REG"
+# Windows Credential Manager rejects long ECR tokens: keep it in a temporary config instead
+DOCKER_CONFIG=$(mktemp -d); export DOCKER_CONFIG
+trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+AUTH=$(printf 'AWS:%s' "$(aws ecr get-login-password --region "$REGION" | tr -d '
+')" | base64 -w0)
+(umask 077; printf '{"auths":{"%s":{"auth":"%s"}}}' "$REG" "$AUTH" > "$DOCKER_CONFIG/config.json")
 
 # Each image is built from its Git tag, so a version always has the same content
 push() { # app version

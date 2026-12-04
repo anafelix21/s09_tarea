@@ -1,0 +1,32 @@
+$ kubectl get all,pvc -n andes-prod
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/api-65bf8dd57c-f6xf8       1/1     Running   0          111s
+pod/api-65bf8dd57c-qbwpf       1/1     Running   0          2m33s
+pod/db-0                       1/1     Running   0          2m32s
+pod/frontend-598d6bdcc-5jllr   1/1     Running   0          2m33s
+pod/frontend-598d6bdcc-7lg7m   1/1     Running   0          2m26s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/api        ClusterIP   172.20.105.36   <none>        80/TCP     12m
+service/db         ClusterIP   None            <none>        5432/TCP   12m
+service/frontend   ClusterIP   172.20.57.158   <none>        80/TCP     12m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        2/2     2            2           12m
+deployment.apps/frontend   2/2     2            2           12m
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-65bf8dd57c        2         2         2       2m34s
+replicaset.apps/api-f8c9c69fd         0         0         0       12m
+replicaset.apps/frontend-598d6bdcc    2         2         2       2m34s
+replicaset.apps/frontend-8654759dfb   0         0         0       12m
+
+NAME                  READY   AGE
+statefulset.apps/db   1/1     12m
+
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: 1%/60%   2         6         2          12m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-db-0   Bound    pvc-73c4e5bc-8dae-41a2-a1ef-cd2c42d7c00f   5Gi        RWO            gp3            <unset>                 12m
+

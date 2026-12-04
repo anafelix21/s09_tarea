@@ -1,0 +1,32 @@
+$ terraform plan (us-east-2)
+aws_budgets_budget.ap7 will be created
+aws_ecr_repository.app["andes-api"] will be created
+aws_ecr_repository.app["andes-frontend"] will be created
+aws_iam_openid_connect_provider.github will be created
+helm_release.lbc will be created
+helm_release.metrics_server will be created
+module.eks.data.aws_eks_addon_version.this["amazon-cloudwatch-observability"] will be read during apply
+module.eks.data.aws_eks_addon_version.this["aws-ebs-csi-driver"] will be read during apply
+module.eks.data.aws_eks_addon_version.this["coredns"] will be read during apply
+module.eks.data.aws_eks_addon_version.this["eks-pod-identity-agent"] will be read during apply
+module.eks.data.aws_eks_addon_version.this["kube-proxy"] will be read during apply
+module.eks.data.aws_eks_addon_version.this["vpc-cni"] will be read during apply
+module.eks.aws_eks_addon.before_compute["eks-pod-identity-agent"] will be created
+module.eks.aws_eks_addon.before_compute["vpc-cni"] will be created
+module.eks.aws_eks_addon.this["amazon-cloudwatch-observability"] will be created
+module.eks.aws_eks_addon.this["aws-ebs-csi-driver"] will be created
+module.eks.aws_eks_addon.this["coredns"] will be created
+module.eks.aws_eks_addon.this["kube-proxy"] will be created
+module.eks.aws_eks_cluster.this[0] will be created
+module.eks.aws_iam_openid_connect_provider.oidc_provider[0] will be created
+module.vpc.aws_internet_gateway.this[0] will be created
+module.vpc.aws_nat_gateway.this[0] will be created
+module.vpc.aws_route.private_nat_gateway[0] will be created
+module.vpc.aws_route.public_internet_gateway[0] will be created
+module.vpc.aws_subnet.private[0] will be created
+module.vpc.aws_subnet.private[1] will be created
+module.vpc.aws_subnet.public[0] will be created
+module.vpc.aws_subnet.public[1] will be created
+module.vpc.aws_vpc.this[0] will be created
+module.eks.module.eks_managed_node_group["default"].aws_eks_node_group.this[0] will be created
+Plan: 74 to add, 0 to change, 0 to destroy.

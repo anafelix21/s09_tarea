@@ -1,0 +1,26 @@
+$ kubectl set image deploy/api api=<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0   (la etiqueta no existe)
+deployment.apps/api image updated
+
+$ kubectl rollout status deploy/api --timeout=45s
+Waiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+
+$ kubectl get pods -l app=api
+NAME                   READY   STATUS         RESTARTS   AGE
+api-74b5964f87-l2657   0/1     ErrImagePull   0          60s
+api-984fbf8b4-5v7s8    1/1     Running        0          111s
+api-984fbf8b4-8kj2b    1/1     Running        0          2m13s
+
+$ kubectl describe pod api-74b5964f87-l2657
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  70s                default-scheduler  Successfully assigned andes-prod/api-74b5964f87-l2657 to ip-10-0-40-187.us-east-2.compute.internal
+  Normal   Pulling    28s (x3 over 70s)  kubelet            Pulling image "<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0"
+  Warning  Failed     27s (x3 over 70s)  kubelet            Failed to pull image "<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0": rpc error: code = NotFound desc = failed to pull and unpack image "<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0": failed to resolve reference "<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0": <cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0: not found
+  Warning  Failed     27s (x3 over 70s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    2s (x4 over 69s)   kubelet            Back-off pulling image "<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.2.0"
+  Warning  Failed     2s (x4 over 69s)   kubelet            Error: ImagePullBackOff
+
+$ kubectl logs api-74b5964f87-l2657
+Error from server (BadRequest): container "api" in pod "api-74b5964f87-l2657" is waiting to start: trying and failing to pull image

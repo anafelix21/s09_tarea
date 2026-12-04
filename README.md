@@ -14,6 +14,8 @@ Tienda de 3 capas (frontend Nginx, API Node.js, PostgreSQL) sobre EKS, con red y
 | `scripts/` | Crear, destruir, probar y recolectar evidencias |
 | `docs/` | Informe, diagrama y evidencias |
 
+> Región: `us-east-2`. La cuenta personal bloquea `us-east-1` con una SCP; para usar otra, cambiar `region` en `infra/variables.tf` y `AWS_REGION` en el workflow.
+
 ## Requisitos
 
 AWS CLI v2 autenticado, Terraform >= 1.6, kubectl (versión menor compatible con 1.36), Docker, Git y Bash (en Windows, Git Bash).

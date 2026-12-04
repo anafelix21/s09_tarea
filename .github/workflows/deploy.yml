@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  AWS_REGION: us-east-1
+  AWS_REGION: us-east-2
   CLUSTER: ${{ vars.EKS_CLUSTER || 'andes-eks-felix' }}
 
 jobs:

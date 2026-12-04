@@ -1,0 +1,14 @@
+$ kubectl rollout undo deploy/api
+deployment.apps/api rolled back
+deployment "api" successfully rolled out
+
+$ kubectl rollout history deploy/api
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         api v1.0.0: version inicial
+2         api v1.0.0: version inicial
+4         api v1.2.0: etiqueta inexistente
+5         api v1.1.0: campo version
+
+$ imagen activa
+<cuenta>.dkr.ecr.us-east-2.amazonaws.com/andes-api:v1.1.0
