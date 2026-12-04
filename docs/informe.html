@@ -12,7 +12,7 @@ table{border-collapse:collapse;width:100%;font-size:9pt;margin:4px 0} td,th{bord
 <p><b>Origen de las evidencias.</b> Las marcadas «minikube» son ejecuciones reales en un clúster local. Las de AWS se toman del clúster EKS; lo que aún no se ejecutó aparece como PENDIENTE.</p>
 
 <h2>Fase 1. Red base</h2><p><code>infra/main.tf</code>: VPC 10.0.0.0/16, 2 AZ, 2 subredes públicas y 2 privadas, un solo NAT Gateway y las etiquetas <code>role/elb</code> y <code>role/internal-elb</code>. El código pasa <code>terraform validate</code>.</p>
-{{aws/f1-plan.txt|terraform plan (resumen, 74 recursos)?n=20}}{{aws/f1-vpc.txt|VPC y NAT Gateway en us-east-2 (AWS CLI)}}{{aws/f1-subredes.txt|Subredes}}
+{{aws/f1-plan.txt|terraform plan (resumen, 74 recursos)?n=20}}{{aws/f1-vpc.png|VPC andes-eks-felix en la consola (us-east-2)}}{{aws/f1-vpc.txt|VPC y NAT Gateway en us-east-2 (AWS CLI)}}{{aws/f1-subredes.txt|Subredes}}
 <h2>Fase 2. Clúster EKS</h2><p><code>andes-eks-felix</code>, Kubernetes 1.36 (soporte estándar hasta agosto de 2027), node group de 2 nodos (1 a 3) en subredes privadas. Se usa EKS Pod Identity; el proveedor OIDC queda habilitado.</p>
 {{aws/f2-nodos.txt|Nodos en Ready?n=8}}
 <h2>Fase 3. Complementos</h2><p>metrics-server y AWS Load Balancer Controller por Helm desde Terraform; EBS CSI como add-on, con StorageClass gp3 cifrada. Cada controlador tiene su propio rol.</p>
