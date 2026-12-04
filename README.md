@@ -2,7 +2,7 @@
 
 Tienda de 3 capas (frontend Nginx, API Node.js, PostgreSQL) sobre EKS, con red y clúster en Terraform.
 
-**Video:** _pendiente: pegar aquí el enlace_ · **Informe:** [docs/informe.pdf](docs/informe.pdf) · **Diagrama:** [docs/arquitectura.svg](docs/arquitectura.svg)
+**Video:** [carpeta en Google Drive](https://drive.google.com/drive/folders/1vb1zCTZN9-I9wuABlqb4vHwbg-4UYYDL?usp=sharing) · **Informe:** [docs/informe.pdf](docs/informe.pdf) · **Diagrama:** [docs/arquitectura.svg](docs/arquitectura.svg)
 
 | Carpeta | Contenido |
 | --- | --- |
